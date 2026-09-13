@@ -22,13 +22,13 @@
   <nav class="nav">
     <div class="container nav-inner">
       <div class="logo">
-        <img src="images/logo.png" alt="DOAFXlogo" class="logo-mark" />
+        <img src="images/logo.png" alt="DOAFX logo" class="logo-mark" />
         DOAFX
       </div>
       <div class="nav-links">
-        <a href="#how-it-works">How It Works</a>
+        <a href="howitworks.html">How It Works</a>
         <a href="#features">Features</a>
-        <a href="#pricing">Our Pricing</a>
+        <a href="#pricing">Pricing</a>
         <a href="#security">Security</a>
       </div>
       <div class="nav-actions">
@@ -41,23 +41,34 @@
         <a href="signup.html" class="btn btn-primary nav-desktop-only">Start Free Trial</a>
         <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            <line class="hamburger-line line-top" x1="3" y1="6" x2="21" y2="6"/>
+            <line class="hamburger-line line-mid" x1="3" y1="12" x2="21" y2="12"/>
+            <line class="hamburger-line line-bottom" x1="3" y1="18" x2="21" y2="18"/>
           </svg>
         </button>
       </div>
     </div>
-
-    <div class="mobile-menu" id="mobile-menu">
-      <a href="#how-it-works">How It Works</a>
-      <a href="#features">Features</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#security">Security</a>
-      <div class="mobile-menu-actions">
-        <a href="login.html" class="btn btn-secondary">Log In</a>
-        <a href="signup.html" class="btn btn-primary">Start Free Trial</a>
-      </div>
-    </div>
   </nav>
+
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-header">
+      <div class="logo">
+        <img src="images/logo.png" alt="DOAFX logo" class="logo-mark" />
+        DOAFX
+      </div>
+      <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <a href="howitworks.html">How It Works</a>
+    <a href="#features">Features</a>
+    <div class="mobile-menu-actions">
+      <a href="login.html" class="btn btn-secondary">Log In</a>
+      <a href="signup.html" class="btn btn-primary">Start Free Trial</a>
+    </div>
+  </div>
 
   <div class="ticker-wrap">
     <div class="ticker-track" id="ticker-track">
@@ -89,8 +100,8 @@
     <h1>Get Trade Signals The Moment They're Called</h1>
     <p class="hero-sub">DOAFX delivers professional trade signals straight to your dashboard in real time — entry, stop loss, take profit, no delays, no guesswork.</p>
     <div class="hero-cta">
-      <a href="signup.html" class="btn btn-primary">Start Free Trial →</a>
-      <a href="#how-it-works" class="btn btn-secondary">How It Works</a>
+      <a href="signup.html" class="btn btn-primary">Get Started</a>
+      <a href="howitworks.html" class="btn btn-secondary">How It Works</a>
     </div>
     <div class="trust-row">
       <span class="check-item">
@@ -161,10 +172,16 @@
   </section>
 
   <footer>
-    <div class="container">© 2026 DOAFX. All rights reserved.</div>
+    <div class="container" style="display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap;">
+      <span>© 2026 DOAFX. All rights reserved.</span>
+      <a href="legal/terms.html" style="color: var(--text-muted);">Terms of Service</a>
+      <a href="legal/privacy.html" style="color: var(--text-muted);">Privacy Policy</a>
+    </div>
   </footer>
 
   <script src="js/theme-toggle.js"></script>
   <script src="js/mobile-menu.js"></script>
+  <script src="js/sw-register.js"></script>
+  <script src="js/hero-gsap.js"></script>
 </body>
 </html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — DOAFX</title>
+  <meta name="robots" content="index, follow" />
+
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/public/icons/icon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/public/icons/icon-16.png" />
+  <link rel="apple-touch-icon" href="/public/icons/apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/legal.css" />
+</head>
+<body>
+
+  <div class="container legal-nav">
+    <a href="../index.html" class="legal-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to DOAFX
+    </a>
+    <div class="logo" style="display:flex; align-items:center; gap:8px; font-weight:700;">
+      <img src="../images/logo.png" alt="DOAFX" style="width:24px;height:24px;border-radius:6px;" />
+      DOAFX
+    </div>
+  </div>
+
+  <div class="legal-page">
+    <h1>Privacy Policy</h1>
+    <p class="legal-updated">Last updated: September 2026</p>
+
+    <div class="legal-toc">
+      <div class="legal-toc-title">On this page</div>
+      <a href="#collect">1. Information We Collect</a>
+      <a href="#use">2. How We Use Your Information</a>
+      <a href="#thirdparty">3. Third-Party Services</a>
+      <a href="#storage">4. Data Storage &amp; Security</a>
+      <a href="#retention">5. Data Retention</a>
+      <a href="#rights">6. Your Rights</a>
+      <a href="#cookies">7. Cookies &amp; Local Storage</a>
+      <a href="#children">8. Children's Privacy</a>
+      <a href="#changes">9. Changes to This Policy</a>
+      <a href="#contact">10. Contact</a>
+    </div>
+
+    <h2 id="collect">1. Information We Collect</h2>
+    <p>When you use DOAFX, we collect:</p>
+    <ul>
+      <li><strong>Account information:</strong> email address, username, display name, bio, and profile photo</li>
+      <li><strong>Payment records:</strong> the subscription plan you selected, payment receipt images you upload, and payment confirmation status</li>
+      <li><strong>Communication:</strong> messages sent through WhatsApp or the contact form for support purposes</li>
+      <li><strong>Device information:</strong> push notification subscription tokens, if you enable notifications</li>
+      <li><strong>Usage data:</strong> basic activity such as login times and subscription status, used to operate the service</li>
+    </ul>
+
+    <h2 id="use">2. How We Use Your Information</h2>
+    <p>We use the information we collect to: create and manage your account, activate and track your subscription, deliver trade signals to eligible subscribers in real time, verify payments, respond to support requests, and send push notifications you've opted into. We do not sell your personal information to third parties.</p>
+
+    <h2 id="thirdparty">3. Third-Party Services</h2>
+    <p>DOAFX relies on the following third-party services to operate:</p>
+    <ul>
+      <li><strong>Supabase</strong> — database, authentication, and file storage</li>
+      <li><strong>Vercel</strong> — website hosting and serverless functions</li>
+      <li><strong>Email delivery provider</strong> — sending account verification and password reset emails</li>
+      <li><strong>WhatsApp</strong> — payment verification communication (governed by WhatsApp's own privacy policy)</li>
+      <li><strong>TradingView</strong> — the embedded charts on the Charts page (governed by TradingView's own privacy policy)</li>
+      <li><strong>Web3Forms</strong> — processing contact form submissions</li>
+    </ul>
+    <p>Each of these providers processes data according to their own privacy policies, in addition to this one.</p>
+
+    <h2 id="storage">4. Data Storage &amp; Security</h2>
+    <p>Your data is stored on Supabase's infrastructure with access controls (Row Level Security) restricting who can view or modify it — generally, only you and platform administrators can access your account data. Payment receipts are stored in a private file storage bucket accessible only to you and administrators reviewing your payment.</p>
+
+    <h2 id="retention">5. Data Retention</h2>
+    <p>We retain your account information for as long as your account remains active. If you request account deletion, your profile, subscription history, and uploaded receipts are permanently removed, except where we are required to retain records for legal or accounting purposes.</p>
+
+    <h2 id="rights">6. Your Rights</h2>
+    <p>You can, at any time:</p>
+    <ul>
+      <li>Update your display name, bio, and profile photo in Settings</li>
+      <li>Download a copy of your account data from Privacy Settings</li>
+      <li>Request permanent deletion of your account from Privacy Settings</li>
+      <li>Opt out of non-essential marketing communications from Privacy Settings</li>
+    </ul>
+    <p>Note that your username cannot be changed once your account is created, and essential account/payment communications (such as subscription activation notices) cannot be opted out of while your account remains active.</p>
+
+    <h2 id="cookies">7. Cookies &amp; Local Storage</h2>
+    <p>DOAFX uses browser local storage to remember your light/dark theme preference and to keep you signed in between visits. We do not use third-party advertising cookies or tracking pixels.</p>
+
+    <h2 id="children">8. Children's Privacy</h2>
+    <p>DOAFX is not intended for use by anyone under the age of 18. We do not knowingly collect information from minors.</p>
+
+    <h2 id="changes">9. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Material changes will be reflected by updating the "Last updated" date at the top of this page.</p>
+
+    <h2 id="contact">10. Contact</h2>
+    <p>Questions about this policy, or requests regarding your data, can be directed to us through the Customer Care section of your dashboard, or via WhatsApp at the number provided within the app.</p>
+  </div>
+
+  <script src="../js/sw-register.js"></script>
+</body>
+</html>

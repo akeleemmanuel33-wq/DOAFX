@@ -81,35 +81,123 @@
   .mobile-menu-toggle { display: flex; }
 }
 
+/* Hamburger → X animation. transform-origin: center keeps each line
+   rotating around its own middle, not the SVG's corner. */
+.hamburger-line {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: center;
+}
+
+.mobile-menu-toggle.open .line-top {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.mobile-menu-toggle.open .line-mid {
+  opacity: 0;
+}
+
+.mobile-menu-toggle.open .line-bottom {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Overlay backdrop — hidden by default at EVERY screen size, not just
+   inside the mobile media query. This is the exact fix that solved the
+   same class of bug on the dashboard sidebar: an overlay that's only
+   hidden inside a media query can leak into desktop layout. */
+/* REQUIRED CHANGE FOR ANIMATION: display:none/block cannot be transitioned
+   by CSS, so a fade needs opacity + visibility instead. Same show/hide
+   states as before (hidden by default, shown via .visible), just animatable
+   now. The 0s visibility transition with a delay keeps it fully hidden
+   (and non-interactive) between opens, and lets it stay visible for the
+   full fade-out before disappearing. */
+.mobile-menu-overlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 90;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.mobile-menu-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0s linear 0s;
+}
+
+/* Drawer now docks to the RIGHT edge of the viewport instead of the left.
+   border-left (not border-right) so the divider still sits on the side
+   facing the page content, not the screen edge. */
+/* REQUIRED CHANGE FOR ANIMATION: display:none/flex cannot be transitioned,
+   so the slide needs transform + opacity + visibility instead. Same
+   show/hide states as before, just animatable. pointer-events:none while
+   closed stops the off-screen drawer from being clickable/tabbable. */
 .mobile-menu {
-  display: none;
+  display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-  padding: var(--space-md) 0 var(--space-lg);
-  border-top: 1px solid var(--border);
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 320px;
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--border);
+  padding: var(--space-md);
+  z-index: 100;
+  overflow-y: auto;
+  transform: translateX(100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0s linear 0.35s;
 }
 
 .mobile-menu.open {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0s linear 0s;
+}
+
+.mobile-menu-header {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-menu-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
 }
 
 .mobile-menu a {
   font-size: var(--fs-base);
   color: var(--text-secondary);
-  padding: 8px 0;
+  padding: 10px 0;
 }
 
 .mobile-menu-actions {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
-  margin-top: var(--space-xs);
-  align-items: center;
+  margin-top: var(--space-sm);
+  align-items: stretch;
 }
 
 .mobile-menu-actions .btn {
   width: 100%;
-  max-width: 260px;
 }
 
 /* ===== TICKER TAPE (infinite scroll) ===== */
@@ -119,6 +207,7 @@
   overflow: hidden;
   padding: 14px 0;
   position: relative;
+  opacity: 0;
 }
 
 .ticker-wrap::before,
@@ -185,7 +274,10 @@
   to { transform: translateX(-50%); }
 }
 
-/* ===== HERO ENTRANCE (orchestrated, on load only) ===== */
+/* ===== HERO ENTRANCE ===== */
+/* Initial hidden state set here (not via animation keyframes) so content
+   is hidden the instant CSS loads, before GSAP has a chance to run —
+   preventing a flash of fully-visible content on page load. */
 .hero-badge,
 .hero h1,
 .hero-sub,
@@ -193,23 +285,11 @@
 .trust-row,
 .signal-preview {
   opacity: 0;
-  animation: hero-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.hero-badge   { animation-delay: 0.05s; }
-.hero h1      { animation-delay: 0.15s; }
-.hero-sub     { animation-delay: 0.25s; }
-.hero-cta     { animation-delay: 0.35s; }
-.trust-row    { animation-delay: 0.45s; }
-.signal-preview { animation-delay: 0.55s; }
-
-@keyframes hero-in {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ticker-track { animation: none; }
+  .ticker-wrap { opacity: 1; }
   .hero-badge, .hero h1, .hero-sub, .hero-cta, .trust-row, .signal-preview {
     animation: none;
     opacity: 1;
@@ -279,6 +359,20 @@
   .features { padding: var(--space-xl) 0; }
 }
 
+/* ===== NEW: added responsiveness rules, nothing above this line touched ===== */
+
+/* Tablet gap: hamburger nav kicks in at 860px but the hero headline stays at
+   full desktop size until 640px, so it's oversized on tablet widths. */
+@media (max-width: 860px) and (min-width: 641px) {
+  .hero h1 { font-size: var(--fs-2xl); }
+}
+
+/* Trust row's 40px gap wraps awkwardly (one item per line) on narrow phones. */
+@media (max-width: 480px) {
+  .trust-row { gap: var(--space-sm); }
+  .signal-preview { padding: var(--space-sm); }
+}
+
 /* ===== FEATURES ===== */
 .features {
   padding: var(--space-2xl) 0;
@@ -331,6 +425,13 @@
   .features-grid { grid-template-columns: 1fr; }
 }
 
+/* ===== NEW: "Why DOAFX" section jumps straight from 3 columns to 1 at 860px,
+   which looks sparse and cramped on tablets. This comes after your 860px
+   rule above so it correctly wins for the tablet range without editing it. ===== */
+@media (max-width: 860px) and (min-width: 641px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* ===== FOOTER CTA ===== */
 .footer-cta {
   text-align: center;
@@ -351,4 +452,112 @@ footer {
   color: var(--text-muted);
   font-size: var(--fs-xs);
   text-align: center;
+}
+
+/* ===== NEW: .section-heading and .footer-cta h2 use fs-2xl (40px) with no
+   mobile override — unlike .hero h1, which already shrinks at 640px. On
+   narrow phones that leaves a 40px heading with almost no side margin,
+   making it look jammed against the screen edges. Placed here, after both
+   original rules, so it actually wins the cascade. ===== */
+@media (max-width: 640px) {
+  .section-heading { font-size: 1.5rem; line-height: 1.3; }
+  .footer-cta h2 { font-size: 1.5rem; }
+}
+
+/* ===== NEW: root cause fix. .features, .footer-cta, and .hero each combine
+   the "container" class with shorthand padding like "padding: Y 0" — that
+   "0" sets left AND right padding to zero, cancelling .container's side
+   padding entirely (equal specificity, same file load order always wins).
+   This is why content sits flush against the screen edge on every device,
+   not just yours. Using a two-class selector here gives it higher
+   specificity so it wins regardless of source order, without touching any
+   rule above. ===== */
+.features.container,
+.footer-cta.container,
+.hero.container {
+  padding-left: var(--space-md);
+  padding-right: var(--space-md);
+}
+
+@media (max-width: 640px) {
+  .features.container,
+  .footer-cta.container,
+  .hero.container {
+    padding-left: var(--space-sm);
+    padding-right: var(--space-sm);
+  }
+}
+
+/* ===== NEW: sharp glass effect for the mobile sidebar. Translucent
+   background + backdrop-filter blur instead of a solid fill — matches the
+   frosted look already used on .nav, just stronger since this panel sits
+   on top of page content rather than just the top edge. The inset
+   highlight on the left edge gives it a crisp, defined boundary rather
+   than just fading into the blur. ===== */
+.mobile-menu {
+  background: rgba(18, 18, 24, 0.72);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.06), -24px 0 60px -15px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="light"] .mobile-menu {
+  background: rgba(255, 255, 255, 0.72);
+  border-left: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.4), -24px 0 60px -15px rgba(0, 0, 0, 0.15);
+}
+
+/* Sidebar responsiveness: respect notches/home-indicator safe areas on
+   phones like iPhones, and give links a bigger, more comfortable tap
+   target (was flush against the container edge with no horizontal
+   padding). */
+.mobile-menu {
+  padding-top: max(var(--space-md), env(safe-area-inset-top));
+  padding-bottom: max(var(--space-md), env(safe-area-inset-bottom));
+  padding-right: max(var(--space-md), env(safe-area-inset-right));
+}
+
+.mobile-menu a {
+  padding: 12px 4px;
+  border-radius: var(--radius-sm);
+}
+
+.mobile-menu a:active {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* "Get Started" is shorter than "Start Free Trial", so without this the two
+   hero buttons end up visibly different widths. min-width brings them to a
+   matched, balanced pair on desktop/tablet — the existing 640px rule below
+   still takes over for full-width stacked buttons on phones, since
+   width:100% beats min-width. Also sized up from the base .btn — these are
+   the primary CTAs on the page, so they should carry more visual weight
+   than the compact nav/mobile-menu buttons. */
+.hero-cta .btn {
+  min-width: 220px;
+  padding: 18px 40px;
+  font-size: 1.125rem;
+}
+
+/* Pull the two hero buttons closer together (was 16px, now 10px). */
+.hero-cta {
+  gap: 10px;
+}
+
+/* Nicer mobile treatment: a soft glow behind the primary button so it
+   reads as the clear default action, and a slightly heavier border on the
+   secondary so it doesn't disappear against the dark background at
+   touch-target size. Comes after the 640px rule above so it wins. */
+@media (max-width: 640px) {
+  .hero-cta .btn {
+    padding: 16px 32px;
+    font-size: 1rem;
+  }
+  .hero-cta .btn-primary {
+    box-shadow: 0 10px 28px -8px rgba(99, 102, 241, 0.55);
+  }
+  .hero-cta .btn-secondary {
+    border-width: 1.5px;
+  }
 }
