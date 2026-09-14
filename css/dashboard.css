@@ -5,6 +5,10 @@
   min-height: 100vh;
 }
 
+.shell > div {
+  min-width: 0;
+}
+
 .sidebar {
   background: var(--bg-elevated);
   border-right: 1px solid var(--border);
@@ -145,6 +149,8 @@
   padding: var(--space-lg);
   max-width: 1240px;
   margin: 0 auto;
+  min-width: 0;
+  width: 100%;
 }
 
 .page-header {
@@ -710,6 +716,21 @@
   background: var(--bg-elevated);
   color: var(--text-primary);
   font-size: var(--fs-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-bar input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.search-bar svg {
+  transition: color 0.2s ease;
+}
+
+.search-bar:focus-within svg {
+  color: var(--accent);
 }
 
 .search-bar svg {
@@ -741,13 +762,22 @@
   font-size: var(--fs-sm);
 }
 
+.user-table tr {
+  transition: background 0.15s ease;
+}
+
 .user-table tr:hover td {
   background: var(--accent-soft);
   cursor: pointer;
 }
 
+.user-table tr:hover .user-row-name {
+  color: var(--accent);
+}
+
 .user-row-name {
   font-weight: 600;
+  transition: color 0.15s ease;
 }
 
 .user-row-username {
@@ -884,12 +914,46 @@
 
 .stat-card {
   padding: var(--space-md);
-  text-align: center;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px -22px rgba(0, 0, 0, 0.5);
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--stat-color, var(--accent));
+}
+
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--stat-color, var(--accent)) 15%, transparent);
+  color: var(--stat-color, var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .stat-value {
   font-size: var(--fs-xl);
   font-weight: 800;
+  line-height: 1.1;
 }
 
 .stat-label {

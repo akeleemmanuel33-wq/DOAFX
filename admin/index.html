@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin — DOAFX</title>
 
-  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/public/icons/icon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/public/icons/icon-16.png" />
+  <link rel="apple-touch-icon" href="/public/icons/apple-touch-icon.png" />
 
   <link rel="stylesheet" href="../css/tokens.css" />
   <link rel="stylesheet" href="../css/base.css" />
@@ -66,17 +69,32 @@
         </div>
 
         <div class="stat-cards">
-          <div class="stat-card card">
-            <div class="stat-value" id="stat-active">--</div>
-            <div class="stat-label">Active Subscribers</div>
+          <div class="stat-card card" style="--stat-color: var(--success);">
+            <div class="stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-active">--</div>
+              <div class="stat-label">Active Subscribers</div>
+            </div>
           </div>
-          <div class="stat-card card">
-            <div class="stat-value" id="stat-pending">--</div>
-            <div class="stat-label">Pending Payment Reviews</div>
+          <div class="stat-card card" style="--stat-color: #eab308;">
+            <div class="stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-pending">--</div>
+              <div class="stat-label">Pending Payment Reviews</div>
+            </div>
           </div>
-          <div class="stat-card card">
-            <div class="stat-value" id="stat-signals">--</div>
-            <div class="stat-label">Signals Sent Today</div>
+          <div class="stat-card card" style="--stat-color: var(--accent);">
+            <div class="stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-signals">--</div>
+              <div class="stat-label">Signals Sent Today</div>
+            </div>
           </div>
         </div>
 
@@ -138,6 +156,7 @@
   </div>
 
   <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="../js/sw-register.js"></script>
   <script src="../js/supabase-client.js"></script>
   <script src="../js/theme-toggle.js"></script>
   <script src="../js/auth.js"></script>
